@@ -1,0 +1,146 @@
+import { Program, MockMetric, InsightCard } from '../types';
+import { v4 as uuid } from 'uuid';
+
+export const SAMPLE_PROGRAMS: Program[] = [
+  {
+    id: 'prog-wealth-onboarding',
+    name: 'Wealth Management Client Onboarding',
+    businessLine: 'Wealth Management',
+    objective: 'Onboard new HNW clients with personalized multi-channel journey',
+    status: 'Live',
+    createdAt: '2025-11-15T10:00:00Z',
+    updatedAt: '2026-01-20T14:30:00Z',
+    agents: [
+      { id: 'a1', type: 'campaign-strategy', displayName: 'Campaign Strategy', position: { x: 50, y: 200 }, configuration: {}, status: 'valid' },
+      { id: 'a2', type: 'twinx-audience', displayName: 'TwinX Audience ID', position: { x: 300, y: 100 }, configuration: {}, status: 'valid' },
+      { id: 'a3', type: 'next-best-action', displayName: 'Next Best Action', position: { x: 300, y: 300 }, configuration: {}, status: 'valid' },
+      { id: 'a4', type: 'content-generation', displayName: 'Content Generation', position: { x: 550, y: 200 }, configuration: {}, status: 'valid' },
+      { id: 'a5', type: 'legal-regulatory-compliance', displayName: 'Legal Compliance', position: { x: 800, y: 100 }, configuration: {}, status: 'valid' },
+      { id: 'a6', type: 'brand-comply', displayName: 'Brand Comply', position: { x: 800, y: 300 }, configuration: {}, status: 'valid' },
+      { id: 'a7', type: 'email-orchestration', displayName: 'Email Orchestration', position: { x: 1050, y: 100 }, configuration: {}, status: 'valid' },
+      { id: 'a8', type: 'web-personalization', displayName: 'Web Personalization', position: { x: 1050, y: 300 }, configuration: {}, status: 'valid' },
+      { id: 'a9', type: 'performance-analytics', displayName: 'Performance Analytics', position: { x: 1300, y: 200 }, configuration: {}, status: 'valid' },
+      { id: 'a10', type: 'automated-optimization', displayName: 'Auto Optimization', position: { x: 1550, y: 200 }, configuration: {}, status: 'valid' },
+    ],
+    connections: [
+      { id: 'c1', sourceAgentId: 'a1', targetAgentId: 'a2' },
+      { id: 'c2', sourceAgentId: 'a1', targetAgentId: 'a3' },
+      { id: 'c3', sourceAgentId: 'a2', targetAgentId: 'a4' },
+      { id: 'c4', sourceAgentId: 'a3', targetAgentId: 'a4' },
+      { id: 'c5', sourceAgentId: 'a4', targetAgentId: 'a5', label: 'For Review' },
+      { id: 'c6', sourceAgentId: 'a4', targetAgentId: 'a6', label: 'Brand Check' },
+      { id: 'c7', sourceAgentId: 'a5', targetAgentId: 'a7', label: 'If Approved' },
+      { id: 'c8', sourceAgentId: 'a6', targetAgentId: 'a8', label: 'If Approved' },
+      { id: 'c9', sourceAgentId: 'a2', targetAgentId: 'a7' },
+      { id: 'c10', sourceAgentId: 'a2', targetAgentId: 'a8' },
+      { id: 'c11', sourceAgentId: 'a7', targetAgentId: 'a9' },
+      { id: 'c12', sourceAgentId: 'a8', targetAgentId: 'a9' },
+      { id: 'c13', sourceAgentId: 'a9', targetAgentId: 'a10' },
+    ],
+  },
+  {
+    id: 'prog-retail-crosssell',
+    name: 'Retail Banking Cross-Sell Campaign',
+    businessLine: 'Retail Banking',
+    objective: 'Drive credit card adoption among existing checking account holders',
+    status: 'Simulated',
+    createdAt: '2025-12-01T09:00:00Z',
+    updatedAt: '2026-01-25T11:15:00Z',
+    agents: [
+      { id: 'b1', type: 'campaign-strategy', displayName: 'Campaign Strategy', position: { x: 50, y: 200 }, configuration: {}, status: 'valid' },
+      { id: 'b2', type: 'twinx-audience', displayName: 'TwinX Audience ID', position: { x: 300, y: 200 }, configuration: {}, status: 'valid' },
+      { id: 'b3', type: 'content-generation', displayName: 'Content Generation', position: { x: 550, y: 200 }, configuration: {}, status: 'valid' },
+      { id: 'b4', type: 'legal-regulatory-compliance', displayName: 'Legal Compliance', position: { x: 800, y: 200 }, configuration: {}, status: 'valid' },
+      { id: 'b5', type: 'email-orchestration', displayName: 'Email Campaign', position: { x: 1050, y: 100 }, configuration: {}, status: 'valid' },
+      { id: 'b6', type: 'media-buying', displayName: 'Paid Media', position: { x: 1050, y: 300 }, configuration: {}, status: 'warning' },
+    ],
+    connections: [
+      { id: 'd1', sourceAgentId: 'b1', targetAgentId: 'b2' },
+      { id: 'd2', sourceAgentId: 'b2', targetAgentId: 'b3' },
+      { id: 'd3', sourceAgentId: 'b3', targetAgentId: 'b4' },
+      { id: 'd4', sourceAgentId: 'b4', targetAgentId: 'b5', label: 'If Approved' },
+      { id: 'd5', sourceAgentId: 'b4', targetAgentId: 'b6', label: 'If Approved' },
+      { id: 'd6', sourceAgentId: 'b2', targetAgentId: 'b5' },
+      { id: 'd7', sourceAgentId: 'b2', targetAgentId: 'b6' },
+    ],
+  },
+  {
+    id: 'prog-smb-awareness',
+    name: 'Small Business Digital Awareness',
+    businessLine: 'Small Business',
+    objective: 'Increase awareness of new SMB lending products via digital channels',
+    status: 'Draft',
+    createdAt: '2026-01-10T08:00:00Z',
+    updatedAt: '2026-02-01T16:45:00Z',
+    agents: [
+      { id: 'e1', type: 'campaign-strategy', displayName: 'Campaign Strategy', position: { x: 50, y: 200 }, configuration: {}, status: 'valid' },
+      { id: 'e2', type: 'journey-design', displayName: 'Journey Design', position: { x: 300, y: 200 }, configuration: {}, status: 'not-configured' },
+    ],
+    connections: [
+      { id: 'f1', sourceAgentId: 'e1', targetAgentId: 'e2' },
+    ],
+  },
+  {
+    id: 'prog-cib-thought-leadership',
+    name: 'CIB Thought Leadership Series',
+    businessLine: 'Corporate & IB',
+    objective: 'Position the bank as a thought leader in sustainable finance through multi-channel content',
+    status: 'Draft',
+    createdAt: '2026-01-28T13:00:00Z',
+    updatedAt: '2026-02-05T09:20:00Z',
+    agents: [],
+    connections: [],
+  },
+];
+
+export const MOCK_METRICS: MockMetric[] = [
+  { date: '2026-01-01', conversions: 1250, ctr: 3.2, roas: 4.1 },
+  { date: '2026-01-08', conversions: 1380, ctr: 3.5, roas: 4.3 },
+  { date: '2026-01-15', conversions: 1520, ctr: 3.8, roas: 4.7 },
+  { date: '2026-01-22', conversions: 1610, ctr: 4.1, roas: 5.0 },
+  { date: '2026-01-29', conversions: 1780, ctr: 4.4, roas: 5.3 },
+  { date: '2026-02-05', conversions: 1920, ctr: 4.6, roas: 5.8 },
+];
+
+export const MOCK_INSIGHTS: InsightCard[] = [
+  {
+    id: uuid(),
+    agentType: 'automated-optimization',
+    segment: 'Wealth Management',
+    message: 'Media Optimization Agent reduced underperforming spend by 15% in the Wealth segment over the last 30 days.',
+    metric: 'ROAS',
+    change: '+15%',
+  },
+  {
+    id: uuid(),
+    agentType: 'twinx-experimentation',
+    segment: 'Retail Banking',
+    message: 'Experimentation Agent indicates email subject line variant B improved open rate by 8% in Retail Banking.',
+    metric: 'Open Rate',
+    change: '+8%',
+  },
+  {
+    id: uuid(),
+    agentType: 'performance-analytics',
+    segment: 'Small Business',
+    message: 'Performance Analytics identified a 22% higher engagement rate for SMB customers receiving personalized web content.',
+    metric: 'Engagement',
+    change: '+22%',
+  },
+  {
+    id: uuid(),
+    agentType: 'automated-optimization',
+    segment: 'Corporate & IB',
+    message: 'Budget reallocation from underperforming LinkedIn campaigns to high-performing email series increased pipeline by 12%.',
+    metric: 'Pipeline',
+    change: '+12%',
+  },
+];
+
+export const SAMPLE_PROJECTS = [
+  'Wealth Onboarding Q1 2026',
+  'Retail Cross-Sell Spring Campaign',
+  'SMB Digital Awareness Push',
+  'CIB Thought Leadership Series',
+  'Holiday Season Retail Push',
+];
