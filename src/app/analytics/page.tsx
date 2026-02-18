@@ -68,11 +68,11 @@ function MetricCard({
   const up = changePct >= 0;
 
   return (
-    <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
+    <div className="bg-white border border-gray-200 rounded-xl p-5">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <div className={`w-8 h-8 rounded-lg ${color} flex items-center justify-center`}>
-            <Icon size={15} className="text-white" />
+            <Icon size={15} className="text-gray-900" />
           </div>
           <span className="text-sm text-gray-400">{label}</span>
         </div>
@@ -81,7 +81,7 @@ function MetricCard({
           {up ? "+" : ""}{changePct}%
         </span>
       </div>
-      <p className="text-2xl font-bold text-white mb-3">{format(total)}</p>
+      <p className="text-2xl font-bold text-gray-900 mb-3">{format(total)}</p>
       <MiniChart data={data} color={svgColor} />
     </div>
   );
@@ -110,16 +110,16 @@ export default function AnalyticsPage() {
       {/* Header controls */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-white">Performance Analytics</h2>
+          <h2 className="text-lg font-semibold text-gray-900">Performance Analytics</h2>
           <p className="text-sm text-gray-400">Track your marketing performance across all channels</p>
         </div>
-        <div className="flex items-center gap-1 bg-gray-900 border border-gray-800 rounded-lg p-1">
+        <div className="flex items-center gap-1 bg-white border border-gray-200 rounded-lg p-1">
           {(["7d", "14d", "30d"] as Range[]).map((r) => (
             <button
               key={r}
               onClick={() => setRange(r)}
               className={`px-3 py-1 text-xs rounded-md font-medium transition-colors ${
-                range === r ? "bg-violet-600 text-white" : "text-gray-400 hover:text-gray-200"
+                range === r ? "bg-violet-600 text-white" : "text-gray-400 hover:text-gray-800"
               }`}
             >
               {r}
@@ -133,15 +133,15 @@ export default function AnalyticsPage() {
         <MetricCard label="Revenue" data={revenue} format={fmtMoney} icon={DollarSign} color="bg-emerald-600" svgColor="#34d399" />
         <MetricCard label="Leads" data={leads} format={fmt} icon={Users} color="bg-blue-600" svgColor="#60a5fa" />
         <MetricCard label="Conversions" data={conversions} format={fmt} icon={MousePointerClick} color="bg-violet-600" svgColor="#a78bfa" />
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
+        <div className="bg-white border border-gray-200 rounded-xl p-5">
           <div className="flex items-center gap-2 mb-3">
             <div className="w-8 h-8 rounded-lg bg-amber-600 flex items-center justify-center">
-              <TrendingUp size={15} className="text-white" />
+              <TrendingUp size={15} className="text-gray-900" />
             </div>
             <span className="text-sm text-gray-400">Overall ROAS</span>
           </div>
-          <p className="text-2xl font-bold text-white mb-1">{overallROAS}x</p>
-          <p className="text-xs text-gray-500">${totalSpend.toLocaleString()} total spend</p>
+          <p className="text-2xl font-bold text-gray-900 mb-1">{overallROAS}x</p>
+          <p className="text-xs text-gray-400">${totalSpend.toLocaleString()} total spend</p>
           <div className="mt-3 h-10 flex items-end gap-0.5">
             {channelMetrics.map((m) => (
               <div
@@ -156,8 +156,8 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Sparkline chart (CSS-based) */}
-      <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
-        <h3 className="font-semibold text-white mb-4">Daily Trend – Last {days} Days</h3>
+      <div className="bg-white border border-gray-200 rounded-xl p-5">
+        <h3 className="font-semibold text-gray-900 mb-4">Daily Trend – Last {days} Days</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             { label: "Leads", data: leads, color: "#60a5fa" },
@@ -182,7 +182,7 @@ export default function AnalyticsPage() {
                     />
                   ))}
                 </div>
-                <div className="flex justify-between text-[10px] text-gray-600 mt-1">
+                <div className="flex justify-between text-[10px] text-gray-400 mt-1">
                   <span>{data[0]?.date.slice(5)}</span>
                   <span>{data[data.length - 1]?.date.slice(5)}</span>
                 </div>
@@ -194,10 +194,10 @@ export default function AnalyticsPage() {
 
       {/* Channel breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
+        <div className="bg-white border border-gray-200 rounded-xl p-5">
           <div className="flex items-center gap-2 mb-4">
             <BarChart3 size={16} className="text-violet-400" />
-            <h3 className="font-semibold text-white">Channel Breakdown</h3>
+            <h3 className="font-semibold text-gray-900">Channel Breakdown</h3>
           </div>
           <div className="space-y-4">
             {channelMetrics.map((m) => {
@@ -206,11 +206,11 @@ export default function AnalyticsPage() {
               return (
                 <div key={m.channel}>
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className="text-gray-300 capitalize font-medium">{m.channel}</span>
+                    <span className="text-gray-700 capitalize font-medium">{m.channel}</span>
                     <span className="text-gray-400">${m.revenue.toLocaleString()}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="flex-1 h-2 bg-gray-800 rounded-full overflow-hidden">
+                    <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
                       <div className="h-full bg-violet-600 rounded-full" style={{ width: `${pct}%` }} />
                     </div>
                     <span className="text-xs text-emerald-400 w-12 text-right">{m.roas}x</span>
@@ -221,14 +221,14 @@ export default function AnalyticsPage() {
           </div>
         </div>
 
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
+        <div className="bg-white border border-gray-200 rounded-xl p-5">
           <div className="flex items-center gap-2 mb-4">
             <Eye size={16} className="text-blue-400" />
-            <h3 className="font-semibold text-white">Channel Metrics Table</h3>
+            <h3 className="font-semibold text-gray-900">Channel Metrics Table</h3>
           </div>
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-xs text-gray-500 border-b border-gray-800">
+              <tr className="text-xs text-gray-400 border-b border-gray-200">
                 <th className="text-left pb-2">Channel</th>
                 <th className="text-right pb-2">Leads</th>
                 <th className="text-right pb-2">Conv.</th>
@@ -237,14 +237,14 @@ export default function AnalyticsPage() {
                 <th className="text-right pb-2">ROAS</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-800/50">
+            <tbody className="divide-y divide-gray-100">
               {channelMetrics.sort((a, b) => b.roas - a.roas).map((m) => (
                 <tr key={m.channel}>
-                  <td className="py-2.5 capitalize text-gray-300 font-medium">{m.channel}</td>
+                  <td className="py-2.5 capitalize text-gray-700 font-medium">{m.channel}</td>
                   <td className="py-2.5 text-right text-gray-400">{m.leads.toLocaleString()}</td>
                   <td className="py-2.5 text-right text-gray-400">{m.conversions}</td>
                   <td className="py-2.5 text-right text-gray-400">${m.spend.toLocaleString()}</td>
-                  <td className="py-2.5 text-right text-gray-300">${m.revenue.toLocaleString()}</td>
+                  <td className="py-2.5 text-right text-gray-700">${m.revenue.toLocaleString()}</td>
                   <td className="py-2.5 text-right">
                     <span className={`font-semibold ${m.roas >= 4 ? "text-emerald-400" : m.roas >= 3 ? "text-amber-400" : "text-red-400"}`}>
                       {m.roas}x
@@ -253,13 +253,13 @@ export default function AnalyticsPage() {
                 </tr>
               ))}
             </tbody>
-            <tfoot className="border-t border-gray-700">
+            <tfoot className="border-t border-gray-300">
               <tr>
                 <td className="py-2 text-xs font-semibold text-gray-400">Total</td>
-                <td className="py-2 text-right text-xs font-semibold text-gray-300">{channelMetrics.reduce((a, c) => a + c.leads, 0).toLocaleString()}</td>
-                <td className="py-2 text-right text-xs font-semibold text-gray-300">{channelMetrics.reduce((a, c) => a + c.conversions, 0)}</td>
-                <td className="py-2 text-right text-xs font-semibold text-gray-300">${totalSpend.toLocaleString()}</td>
-                <td className="py-2 text-right text-xs font-semibold text-gray-300">${channelMetrics.reduce((a, c) => a + c.revenue, 0).toLocaleString()}</td>
+                <td className="py-2 text-right text-xs font-semibold text-gray-700">{channelMetrics.reduce((a, c) => a + c.leads, 0).toLocaleString()}</td>
+                <td className="py-2 text-right text-xs font-semibold text-gray-700">{channelMetrics.reduce((a, c) => a + c.conversions, 0)}</td>
+                <td className="py-2 text-right text-xs font-semibold text-gray-700">${totalSpend.toLocaleString()}</td>
+                <td className="py-2 text-right text-xs font-semibold text-gray-700">${channelMetrics.reduce((a, c) => a + c.revenue, 0).toLocaleString()}</td>
                 <td className="py-2 text-right text-xs font-semibold text-emerald-400">{overallROAS}x</td>
               </tr>
             </tfoot>
@@ -268,8 +268,8 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Top performing stats */}
-      <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
-        <h3 className="font-semibold text-white mb-4">Key Insights – Last {days} Days</h3>
+      <div className="bg-white border border-gray-200 rounded-xl p-5">
+        <h3 className="font-semibold text-gray-900 mb-4">Key Insights – Last {days} Days</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { label: "Total Leads", value: fmt(totalLeads), sub: `${days}d period` },
@@ -277,10 +277,10 @@ export default function AnalyticsPage() {
             { label: "Total Revenue", value: fmtMoney(totalRevenue), sub: `${days}d period` },
             { label: "Cost per Conversion", value: totalConv > 0 ? `$${Math.round(totalSpend / totalConv)}` : "N/A", sub: "avg across channels" },
           ].map(({ label, value, sub }) => (
-            <div key={label} className="bg-gray-800/50 rounded-lg p-4">
-              <p className="text-xs text-gray-500 mb-1">{label}</p>
-              <p className="text-xl font-bold text-white">{value}</p>
-              <p className="text-[11px] text-gray-600 mt-0.5">{sub}</p>
+            <div key={label} className="bg-gray-100/50 rounded-lg p-4">
+              <p className="text-xs text-gray-400 mb-1">{label}</p>
+              <p className="text-xl font-bold text-gray-900">{value}</p>
+              <p className="text-[11px] text-gray-400 mt-0.5">{sub}</p>
             </div>
           ))}
         </div>

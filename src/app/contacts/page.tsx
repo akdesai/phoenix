@@ -86,11 +86,11 @@ export default function ContactsPage() {
           <button
             key={stage}
             onClick={() => setStageFilter(stageFilter === stage ? "all" : stage)}
-            className={`bg-gray-900 border rounded-xl p-4 text-left transition-all hover:border-gray-700 ${
-              stageFilter === stage ? "border-violet-600 ring-1 ring-violet-600" : "border-gray-800"
+            className={`bg-white border rounded-xl p-4 text-left transition-all hover:border-gray-300 ${
+              stageFilter === stage ? "border-violet-600 ring-1 ring-violet-600" : "border-gray-200"
             }`}
           >
-            <p className="text-2xl font-bold text-white">{stageCounts[stage]}</p>
+            <p className="text-2xl font-bold text-gray-900">{stageCounts[stage]}</p>
             <div className={`flex items-center gap-1.5 mt-1`}>
               <div className={`w-2 h-2 rounded-full ${stageBarColors[stage]}`} />
               <p className="text-xs capitalize text-gray-400">{stage}</p>
@@ -101,22 +101,22 @@ export default function ContactsPage() {
 
       {/* Controls */}
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-2 bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 flex-1 max-w-xs">
-          <Search size={14} className="text-gray-500" />
+        <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-2 flex-1 max-w-xs">
+          <Search size={14} className="text-gray-400" />
           <input
             type="text"
             placeholder="Search contacts..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="bg-transparent text-sm text-gray-300 placeholder-gray-600 outline-none w-full"
+            className="bg-transparent text-sm text-gray-700 placeholder-gray-600 outline-none w-full"
           />
         </div>
         <div className="flex items-center gap-2">
-          <Filter size={14} className="text-gray-500" />
+          <Filter size={14} className="text-gray-400" />
           <select
             value={stageFilter}
             onChange={(e) => setStageFilter(e.target.value as ContactStage | "all")}
-            className="bg-gray-900 border border-gray-800 text-gray-300 text-sm rounded-lg px-3 py-2 outline-none cursor-pointer"
+            className="bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 outline-none cursor-pointer"
           >
             <option value="all">All Stages</option>
             {stagePipeline.map((s) => <option key={s} value={s} className="capitalize">{s}</option>)}
@@ -128,7 +128,7 @@ export default function ContactsPage() {
               key={v}
               onClick={() => setView(v)}
               className={`px-3 py-1.5 text-xs rounded-lg font-medium transition-colors capitalize ${
-                view === v ? "bg-violet-600 text-white" : "text-gray-400 hover:text-gray-200 hover:bg-gray-800"
+                view === v ? "bg-violet-600 text-white" : "text-gray-400 hover:text-gray-800 hover:bg-gray-100"
               }`}
             >
               {v}
@@ -141,66 +141,66 @@ export default function ContactsPage() {
         </div>
       </div>
 
-      <div className="text-xs text-gray-500">{filtered.length} contacts</div>
+      <div className="text-xs text-gray-400">{filtered.length} contacts</div>
 
       {/* Table View */}
       {view === "table" && (
-        <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+        <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="border-b border-gray-800">
-              <tr className="text-xs text-gray-500">
+            <thead className="border-b border-gray-200">
+              <tr className="text-xs text-gray-400">
                 <th className="text-left px-5 py-3">
-                  <button onClick={() => handleSort("name")} className="flex items-center gap-1 hover:text-gray-300">
+                  <button onClick={() => handleSort("name")} className="flex items-center gap-1 hover:text-gray-700">
                     Name <SortIcon field="name" />
                   </button>
                 </th>
                 <th className="text-left px-4 py-3 hidden md:table-cell">Company</th>
                 <th className="text-left px-4 py-3 hidden lg:table-cell">Contact</th>
                 <th className="text-left px-4 py-3">
-                  <button onClick={() => handleSort("stage")} className="flex items-center gap-1 hover:text-gray-300">
+                  <button onClick={() => handleSort("stage")} className="flex items-center gap-1 hover:text-gray-700">
                     Stage <SortIcon field="stage" />
                   </button>
                 </th>
                 <th className="text-right px-4 py-3">
-                  <button onClick={() => handleSort("score")} className="flex items-center gap-1 ml-auto hover:text-gray-300">
+                  <button onClick={() => handleSort("score")} className="flex items-center gap-1 ml-auto hover:text-gray-700">
                     Score <SortIcon field="score" />
                   </button>
                 </th>
                 <th className="text-left px-4 py-3 hidden xl:table-cell">Tags</th>
                 <th className="text-right px-4 py-3 hidden md:table-cell">
-                  <button onClick={() => handleSort("lastActivity")} className="flex items-center gap-1 ml-auto hover:text-gray-300">
+                  <button onClick={() => handleSort("lastActivity")} className="flex items-center gap-1 ml-auto hover:text-gray-700">
                     Last Active <SortIcon field="lastActivity" />
                   </button>
                 </th>
                 <th className="px-4 py-3" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-800/50">
+            <tbody className="divide-y divide-gray-100">
               {filtered.map((c) => (
-                <tr key={c.id} className="hover:bg-gray-800/30 transition-colors">
+                <tr key={c.id} className="hover:bg-gray-50 transition-colors">
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center text-[11px] font-bold text-white shrink-0">
                         {c.name.split(" ").map((n) => n[0]).join("")}
                       </div>
                       <div>
-                        <p className="font-medium text-gray-200">{c.name}</p>
-                        <p className="text-xs text-gray-500">{c.title}</p>
+                        <p className="font-medium text-gray-800">{c.name}</p>
+                        <p className="text-xs text-gray-400">{c.title}</p>
                       </div>
                     </div>
                   </td>
                   <td className="px-4 py-3 hidden md:table-cell">
                     <div className="flex items-center gap-1.5 text-gray-400">
-                      <Building2 size={12} className="text-gray-600" />
+                      <Building2 size={12} className="text-gray-400" />
                       {c.company}
                     </div>
                   </td>
                   <td className="px-4 py-3 hidden lg:table-cell">
                     <div className="space-y-1">
-                      <div className="flex items-center gap-1.5 text-gray-500 text-xs">
+                      <div className="flex items-center gap-1.5 text-gray-400 text-xs">
                         <Mail size={11} /> {c.email}
                       </div>
-                      <div className="flex items-center gap-1.5 text-gray-500 text-xs">
+                      <div className="flex items-center gap-1.5 text-gray-400 text-xs">
                         <Phone size={11} /> {c.phone}
                       </div>
                     </div>
@@ -215,7 +215,7 @@ export default function ContactsPage() {
                       <span className={`font-bold text-sm ${c.score >= 80 ? "text-emerald-400" : c.score >= 50 ? "text-amber-400" : "text-red-400"}`}>
                         {c.score}
                       </span>
-                      <div className="w-16 h-1 bg-gray-800 rounded-full overflow-hidden">
+                      <div className="w-16 h-1 bg-gray-100 rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full ${c.score >= 80 ? "bg-emerald-500" : c.score >= 50 ? "bg-amber-500" : "bg-red-500"}`}
                           style={{ width: `${c.score}%` }}
@@ -226,15 +226,15 @@ export default function ContactsPage() {
                   <td className="px-4 py-3 hidden xl:table-cell">
                     <div className="flex flex-wrap gap-1">
                       {c.tags.map((t) => (
-                        <span key={t} className="flex items-center gap-0.5 text-[10px] bg-gray-800 text-gray-400 rounded-full px-2 py-0.5">
+                        <span key={t} className="flex items-center gap-0.5 text-[10px] bg-gray-100 text-gray-400 rounded-full px-2 py-0.5">
                           <Tag size={9} /> {t}
                         </span>
                       ))}
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-right text-xs text-gray-500 hidden md:table-cell">{c.lastActivity}</td>
+                  <td className="px-4 py-3 text-right text-xs text-gray-400 hidden md:table-cell">{c.lastActivity}</td>
                   <td className="px-4 py-3">
-                    <button className="text-gray-500 hover:text-gray-300 p-1 rounded transition-colors">
+                    <button className="text-gray-400 hover:text-gray-700 p-1 rounded transition-colors">
                       <MoreHorizontal size={15} />
                     </button>
                   </td>
@@ -243,7 +243,7 @@ export default function ContactsPage() {
             </tbody>
           </table>
           {filtered.length === 0 && (
-            <div className="text-center py-12 text-gray-500">
+            <div className="text-center py-12 text-gray-400">
               <Users size={28} className="mx-auto mb-2 text-gray-700" />
               <p>No contacts found</p>
             </div>
@@ -260,23 +260,23 @@ export default function ContactsPage() {
               <div key={stage} className="min-w-[260px] flex-1">
                 <div className="flex items-center gap-2 mb-3">
                   <div className={`w-2.5 h-2.5 rounded-full ${stageBarColors[stage]}`} />
-                  <span className="text-sm font-medium text-gray-300 capitalize">{stage}</span>
-                  <span className="text-xs text-gray-600 bg-gray-800 rounded-full px-2 py-0.5 ml-auto">{stageContacts.length}</span>
+                  <span className="text-sm font-medium text-gray-700 capitalize">{stage}</span>
+                  <span className="text-xs text-gray-400 bg-gray-100 rounded-full px-2 py-0.5 ml-auto">{stageContacts.length}</span>
                 </div>
                 <div className="space-y-2">
                   {stageContacts.map((c) => (
-                    <div key={c.id} className="bg-gray-900 border border-gray-800 rounded-lg p-3 hover:border-gray-700 cursor-pointer transition-colors">
+                    <div key={c.id} className="bg-white border border-gray-200 rounded-lg p-3 hover:border-gray-300 cursor-pointer transition-colors">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-7 h-7 rounded-full bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center text-[10px] font-bold text-white shrink-0">
                           {c.name.split(" ").map((n) => n[0]).join("")}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-gray-200 truncate">{c.name}</p>
-                          <p className="text-[11px] text-gray-500 truncate">{c.company}</p>
+                          <p className="text-sm font-medium text-gray-800 truncate">{c.name}</p>
+                          <p className="text-[11px] text-gray-400 truncate">{c.company}</p>
                         </div>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] text-gray-500">{c.source}</span>
+                        <span className="text-[10px] text-gray-400">{c.source}</span>
                         <span className={`text-xs font-bold ${c.score >= 80 ? "text-emerald-400" : c.score >= 50 ? "text-amber-400" : "text-red-400"}`}>
                           {c.score}
                         </span>
@@ -284,7 +284,7 @@ export default function ContactsPage() {
                     </div>
                   ))}
                   {stageContacts.length === 0 && (
-                    <div className="border-2 border-dashed border-gray-800 rounded-lg p-4 text-center text-xs text-gray-600">
+                    <div className="border-2 border-dashed border-gray-200 rounded-lg p-4 text-center text-xs text-gray-400">
                       No contacts
                     </div>
                   )}

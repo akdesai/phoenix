@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className="antialiased bg-gray-950 text-gray-100">
+    <html lang="en">
+      <body className="antialiased bg-gray-50 text-gray-900">
         <div className="flex h-screen">
           <Sidebar />
           <div className="flex-1 flex flex-col ml-64 overflow-hidden">

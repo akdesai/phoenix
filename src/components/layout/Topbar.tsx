@@ -18,18 +18,18 @@ export default function Topbar() {
   const title = titles[base] ?? "Phoenix OS";
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-gray-950/80 backdrop-blur border-b border-gray-800 flex items-center px-6 gap-4">
-      <h1 className="text-gray-100 font-semibold text-lg">{title}</h1>
+    <header className="sticky top-0 z-30 h-16 bg-white/80 backdrop-blur border-b border-gray-200 flex items-center px-6 gap-4">
+      <h1 className="text-gray-900 font-semibold text-lg">{title}</h1>
 
       {/* Search */}
-      <div className="ml-6 flex-1 max-w-sm hidden md:flex items-center gap-2 bg-gray-900 border border-gray-700 rounded-lg px-3 py-1.5">
-        <Search size={14} className="text-gray-500" />
+      <div className="ml-6 flex-1 max-w-sm hidden md:flex items-center gap-2 bg-white border border-gray-300 rounded-lg px-3 py-1.5">
+        <Search size={14} className="text-gray-400" />
         <input
           type="text"
           placeholder="Search..."
-          className="bg-transparent text-sm text-gray-300 placeholder-gray-600 outline-none w-full"
+          className="bg-transparent text-sm text-gray-700 placeholder-gray-600 outline-none w-full"
         />
-        <kbd className="text-[10px] text-gray-600 border border-gray-700 rounded px-1.5 py-0.5">⌘K</kbd>
+        <kbd className="text-[10px] text-gray-400 border border-gray-300 rounded px-1.5 py-0.5">⌘K</kbd>
       </div>
 
       <div className="flex items-center gap-3 ml-auto">
@@ -37,7 +37,7 @@ export default function Topbar() {
           <Plus size={15} />
           <span className="hidden sm:inline">New</span>
         </button>
-        <button className="relative p-2 rounded-lg text-gray-400 hover:text-gray-200 hover:bg-gray-800 transition-colors">
+        <button className="relative p-2 rounded-lg text-gray-400 hover:text-gray-800 hover:bg-gray-100 transition-colors">
           <Bell size={18} />
           <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-violet-500 rounded-full" />
         </button>

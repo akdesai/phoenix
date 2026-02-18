@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #030712;
-  --foreground: #f9fafb;
+  --background: #f9fafb;
+  --foreground: #111827;
 }
 
 @theme inline {
@@ -20,7 +20,7 @@ body {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #374151 transparent;
+  scrollbar-color: #d1d5db transparent;
 }
 
 *::-webkit-scrollbar {
@@ -29,7 +29,7 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #374151;
+  background-color: #d1d5db;
   border-radius: 3px;
 }
 

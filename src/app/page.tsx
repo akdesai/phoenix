@@ -27,11 +27,11 @@ function StatCard({
 }) {
   const up = change >= 0;
   return (
-    <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
+    <div className="bg-white border border-gray-200 rounded-xl p-5">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm text-gray-400 mb-1">{label}</p>
-          <p className="text-2xl font-bold text-white">
+          <p className="text-2xl font-bold text-gray-900">
             {prefix}{value.toLocaleString()}{suffix}
           </p>
         </div>
@@ -74,7 +74,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-white">Good morning, Alex 👋</h2>
+        <h2 className="text-2xl font-bold text-gray-900">Good morning, Alex 👋</h2>
         <p className="text-gray-400 text-sm mt-1">Here&apos;s what&apos;s happening with your marketing today.</p>
       </div>
 
@@ -90,26 +90,26 @@ export default function DashboardPage() {
 
       {/* Channel Performance + Recent Campaigns */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
+        <div className="bg-white border border-gray-200 rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-semibold text-white">Channel Performance</h3>
+            <h3 className="font-semibold text-gray-900">Channel Performance</h3>
             <a href="/analytics" className="text-xs text-violet-400 hover:text-violet-300 flex items-center gap-1">
               Full report <ArrowUpRight size={12} />
             </a>
           </div>
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-xs text-gray-500 border-b border-gray-800">
+              <tr className="text-xs text-gray-400 border-b border-gray-200">
                 <th className="text-left pb-2">Channel</th>
                 <th className="text-right pb-2">Leads</th>
                 <th className="text-right pb-2">Conv.</th>
                 <th className="text-right pb-2">ROAS</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-800/50">
+            <tbody className="divide-y divide-gray-100">
               {channelMetrics.map((m) => (
                 <tr key={m.channel}>
-                  <td className="py-2.5 capitalize text-gray-300 font-medium">{m.channel}</td>
+                  <td className="py-2.5 capitalize text-gray-700 font-medium">{m.channel}</td>
                   <td className="py-2.5 text-right text-gray-400">{m.leads.toLocaleString()}</td>
                   <td className="py-2.5 text-right text-gray-400">{m.conversions}</td>
                   <td className="py-2.5 text-right text-emerald-400 font-medium">{m.roas}x</td>
@@ -119,9 +119,9 @@ export default function DashboardPage() {
           </table>
         </div>
 
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
+        <div className="bg-white border border-gray-200 rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-semibold text-white">Recent Campaigns</h3>
+            <h3 className="font-semibold text-gray-900">Recent Campaigns</h3>
             <a href="/campaigns" className="text-xs text-violet-400 hover:text-violet-300 flex items-center gap-1">
               View all <ArrowUpRight size={12} />
             </a>
@@ -133,21 +133,21 @@ export default function DashboardPage() {
                 <div key={c.id} className="flex items-center gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <p className="text-sm font-medium text-gray-200 truncate">{c.name}</p>
+                      <p className="text-sm font-medium text-gray-800 truncate">{c.name}</p>
                       <span className={`text-[10px] font-medium border rounded-full px-2 py-0.5 shrink-0 ${statusColor(c.status)}`}>
                         {c.status}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="flex-1 h-1.5 bg-gray-800 rounded-full overflow-hidden">
+                      <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
                         <div className="h-full bg-violet-600 rounded-full" style={{ width: `${pct}%` }} />
                       </div>
-                      <span className="text-xs text-gray-500 shrink-0">{pct}%</span>
+                      <span className="text-xs text-gray-400 shrink-0">{pct}%</span>
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-sm font-medium text-white">{c.leads.toLocaleString()}</p>
-                    <p className="text-[11px] text-gray-500">leads</p>
+                    <p className="text-sm font-medium text-gray-900">{c.leads.toLocaleString()}</p>
+                    <p className="text-[11px] text-gray-400">leads</p>
                   </div>
                 </div>
               );
@@ -157,16 +157,16 @@ export default function DashboardPage() {
       </div>
 
       {/* Recent Contacts */}
-      <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
+      <div className="bg-white border border-gray-200 rounded-xl p-5">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="font-semibold text-white">Recent Contacts</h3>
+          <h3 className="font-semibold text-gray-900">Recent Contacts</h3>
           <a href="/contacts" className="text-xs text-violet-400 hover:text-violet-300 flex items-center gap-1">
             View all <ArrowUpRight size={12} />
           </a>
         </div>
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-xs text-gray-500 border-b border-gray-800">
+            <tr className="text-xs text-gray-400 border-b border-gray-200">
               <th className="text-left pb-2">Name</th>
               <th className="text-left pb-2 hidden md:table-cell">Company</th>
               <th className="text-left pb-2 hidden lg:table-cell">Stage</th>
@@ -174,7 +174,7 @@ export default function DashboardPage() {
               <th className="text-right pb-2 hidden md:table-cell">Last Activity</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-800/50">
+          <tbody className="divide-y divide-gray-100">
             {recentContacts.map((c) => (
               <tr key={c.id}>
                 <td className="py-3">
@@ -183,8 +183,8 @@ export default function DashboardPage() {
                       {c.name.split(" ").map((n) => n[0]).join("")}
                     </div>
                     <div>
-                      <p className="font-medium text-gray-200">{c.name}</p>
-                      <p className="text-[11px] text-gray-500">{c.email}</p>
+                      <p className="font-medium text-gray-800">{c.name}</p>
+                      <p className="text-[11px] text-gray-400">{c.email}</p>
                     </div>
                   </div>
                 </td>
@@ -199,7 +199,7 @@ export default function DashboardPage() {
                     {c.score}
                   </span>
                 </td>
-                <td className="py-3 text-right text-gray-500 text-xs hidden md:table-cell">{c.lastActivity}</td>
+                <td className="py-3 text-right text-gray-400 text-xs hidden md:table-cell">{c.lastActivity}</td>
               </tr>
             ))}
           </tbody>

@@ -39,7 +39,7 @@ function CampaignCard({ campaign }: { campaign: Campaign }) {
   const convRate = campaign.clicks > 0 ? ((campaign.conversions / campaign.clicks) * 100).toFixed(1) : "0";
 
   return (
-    <div className="bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-gray-700 transition-colors">
+    <div className="bg-white border border-gray-200 rounded-xl p-5 hover:border-gray-300 transition-colors">
       <div className="flex items-start justify-between mb-3">
         <div className="flex-1 min-w-0 mr-3">
           <div className="flex items-center gap-2 flex-wrap">
@@ -50,27 +50,27 @@ function CampaignCard({ campaign }: { campaign: Campaign }) {
               {campaign.channel}
             </span>
           </div>
-          <h3 className="font-semibold text-gray-100 mt-2 truncate">{campaign.name}</h3>
-          <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{campaign.description}</p>
+          <h3 className="font-semibold text-gray-900 mt-2 truncate">{campaign.name}</h3>
+          <p className="text-xs text-gray-400 mt-0.5 line-clamp-1">{campaign.description}</p>
         </div>
-        <button className="text-gray-500 hover:text-gray-300 p-1 rounded transition-colors">
+        <button className="text-gray-400 hover:text-gray-700 p-1 rounded transition-colors">
           <MoreHorizontal size={16} />
         </button>
       </div>
 
       {/* Budget bar */}
       <div className="mb-4">
-        <div className="flex justify-between text-xs text-gray-500 mb-1">
+        <div className="flex justify-between text-xs text-gray-400 mb-1">
           <span>Budget used</span>
           <span>${campaign.spent.toLocaleString()} / ${campaign.budget.toLocaleString()}</span>
         </div>
-        <div className="h-1.5 bg-gray-800 rounded-full overflow-hidden">
+        <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
           <div
             className={`h-full rounded-full ${budgetPct > 90 ? "bg-red-500" : budgetPct > 70 ? "bg-amber-500" : "bg-violet-600"}`}
             style={{ width: `${Math.min(budgetPct, 100)}%` }}
           />
         </div>
-        <div className="text-right text-[10px] text-gray-600 mt-0.5">{budgetPct}%</div>
+        <div className="text-right text-[10px] text-gray-400 mt-0.5">{budgetPct}%</div>
       </div>
 
       {/* Metrics grid */}
@@ -81,25 +81,25 @@ function CampaignCard({ campaign }: { campaign: Campaign }) {
           { label: "CTR", value: `${ctr}%`, icon: Eye },
           { label: "Conv.R", value: `${convRate}%`, icon: TrendingUp },
         ].map(({ label, value, icon: Icon }) => (
-          <div key={label} className="bg-gray-800/50 rounded-lg p-2 text-center">
-            <Icon size={12} className="text-gray-500 mx-auto mb-1" />
-            <p className="text-sm font-semibold text-white">{value}</p>
-            <p className="text-[10px] text-gray-600">{label}</p>
+          <div key={label} className="bg-gray-100/50 rounded-lg p-2 text-center">
+            <Icon size={12} className="text-gray-400 mx-auto mb-1" />
+            <p className="text-sm font-semibold text-gray-900">{value}</p>
+            <p className="text-[10px] text-gray-400">{label}</p>
           </div>
         ))}
       </div>
 
       {/* Date & actions */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1 text-xs text-gray-500">
+        <div className="flex items-center gap-1 text-xs text-gray-400">
           <Calendar size={11} />
           <span>{campaign.startDate} → {campaign.endDate}</span>
         </div>
         <div className="flex items-center gap-1">
-          <button className="p-1.5 text-gray-500 hover:text-violet-400 hover:bg-violet-400/10 rounded-lg transition-colors">
+          <button className="p-1.5 text-gray-400 hover:text-violet-400 hover:bg-violet-400/10 rounded-lg transition-colors">
             <Eye size={14} />
           </button>
-          <button className="p-1.5 text-gray-500 hover:text-violet-400 hover:bg-violet-400/10 rounded-lg transition-colors">
+          <button className="p-1.5 text-gray-400 hover:text-violet-400 hover:bg-violet-400/10 rounded-lg transition-colors">
             <Pencil size={14} />
           </button>
         </div>
@@ -137,13 +137,13 @@ export default function CampaignsPage() {
           { label: "Total Leads", value: totalLeads.toLocaleString(), icon: Users, color: "text-blue-400" },
           { label: "Total Conversions", value: totalConversions, icon: MousePointerClick, color: "text-emerald-400" },
         ].map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="bg-gray-900 border border-gray-800 rounded-xl p-4 flex items-center gap-3">
-            <div className={`w-9 h-9 rounded-lg bg-gray-800 flex items-center justify-center ${color}`}>
+          <div key={label} className="bg-white border border-gray-200 rounded-xl p-4 flex items-center gap-3">
+            <div className={`w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center ${color}`}>
               <Icon size={16} />
             </div>
             <div>
-              <p className="text-xs text-gray-500">{label}</p>
-              <p className="text-lg font-bold text-white">{value}</p>
+              <p className="text-xs text-gray-400">{label}</p>
+              <p className="text-lg font-bold text-gray-900">{value}</p>
             </div>
           </div>
         ))}
@@ -151,23 +151,23 @@ export default function CampaignsPage() {
 
       {/* Filters & actions */}
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-2 bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 flex-1 max-w-xs">
-          <Search size={14} className="text-gray-500" />
+        <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-2 flex-1 max-w-xs">
+          <Search size={14} className="text-gray-400" />
           <input
             type="text"
             placeholder="Search campaigns..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="bg-transparent text-sm text-gray-300 placeholder-gray-600 outline-none w-full"
+            className="bg-transparent text-sm text-gray-700 placeholder-gray-600 outline-none w-full"
           />
         </div>
 
         <div className="flex items-center gap-2">
-          <Filter size={14} className="text-gray-500" />
+          <Filter size={14} className="text-gray-400" />
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as CampaignStatus | "all")}
-            className="bg-gray-900 border border-gray-800 text-gray-300 text-sm rounded-lg px-3 py-2 outline-none cursor-pointer"
+            className="bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 outline-none cursor-pointer"
           >
             <option value="all">All Status</option>
             <option value="active">Active</option>
@@ -178,7 +178,7 @@ export default function CampaignsPage() {
           <select
             value={channelFilter}
             onChange={(e) => setChannelFilter(e.target.value as CampaignChannel | "all")}
-            className="bg-gray-900 border border-gray-800 text-gray-300 text-sm rounded-lg px-3 py-2 outline-none cursor-pointer"
+            className="bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 outline-none cursor-pointer"
           >
             <option value="all">All Channels</option>
             <option value="email">Email</option>
@@ -195,7 +195,7 @@ export default function CampaignsPage() {
               key={v}
               onClick={() => setView(v)}
               className={`px-3 py-1.5 text-xs rounded-lg font-medium transition-colors ${
-                view === v ? "bg-violet-600 text-white" : "text-gray-400 hover:text-gray-200 hover:bg-gray-800"
+                view === v ? "bg-violet-600 text-white" : "text-gray-400 hover:text-gray-800 hover:bg-gray-100"
               }`}
             >
               {v === "grid" ? "Grid" : "List"}
@@ -209,10 +209,10 @@ export default function CampaignsPage() {
       </div>
 
       {/* Results count */}
-      <div className="text-xs text-gray-500">
+      <div className="text-xs text-gray-400">
         Showing {filtered.length} of {campaigns.length} campaigns
         {totalSpent > 0 && (
-          <span className="ml-3 text-gray-600">
+          <span className="ml-3 text-gray-400">
             • ${totalSpent.toLocaleString()} of ${totalBudget.toLocaleString()} budget used ({Math.round((totalSpent / totalBudget) * 100)}%)
           </span>
         )}
@@ -224,10 +224,10 @@ export default function CampaignsPage() {
           {filtered.map((c) => <CampaignCard key={c.id} campaign={c} />)}
         </div>
       ) : (
-        <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+        <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="border-b border-gray-800">
-              <tr className="text-xs text-gray-500">
+            <thead className="border-b border-gray-200">
+              <tr className="text-xs text-gray-400">
                 <th className="text-left px-5 py-3">Campaign</th>
                 <th className="text-left px-4 py-3">Status</th>
                 <th className="text-left px-4 py-3">Channel</th>
@@ -237,12 +237,12 @@ export default function CampaignsPage() {
                 <th className="text-right px-4 py-3">Dates</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-800/50">
+            <tbody className="divide-y divide-gray-100">
               {filtered.map((c) => (
-                <tr key={c.id} className="hover:bg-gray-800/30 transition-colors">
+                <tr key={c.id} className="hover:bg-gray-50 transition-colors">
                   <td className="px-5 py-3">
-                    <p className="font-medium text-gray-200">{c.name}</p>
-                    <p className="text-xs text-gray-500 truncate max-w-[200px]">{c.description}</p>
+                    <p className="font-medium text-gray-800">{c.name}</p>
+                    <p className="text-xs text-gray-400 truncate max-w-[200px]">{c.description}</p>
                   </td>
                   <td className="px-4 py-3">
                     <span className={`text-[10px] font-medium border rounded-full px-2 py-0.5 ${statusColors[c.status]}`}>
@@ -254,10 +254,10 @@ export default function CampaignsPage() {
                       {c.channel}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-right text-gray-300">${c.spent.toLocaleString()} / ${c.budget.toLocaleString()}</td>
-                  <td className="px-4 py-3 text-right text-gray-300">{c.leads.toLocaleString()}</td>
-                  <td className="px-4 py-3 text-right text-gray-300">{c.conversions}</td>
-                  <td className="px-4 py-3 text-right text-gray-500 text-xs">{c.startDate}<br />{c.endDate}</td>
+                  <td className="px-4 py-3 text-right text-gray-700">${c.spent.toLocaleString()} / ${c.budget.toLocaleString()}</td>
+                  <td className="px-4 py-3 text-right text-gray-700">{c.leads.toLocaleString()}</td>
+                  <td className="px-4 py-3 text-right text-gray-700">{c.conversions}</td>
+                  <td className="px-4 py-3 text-right text-gray-400 text-xs">{c.startDate}<br />{c.endDate}</td>
                 </tr>
               ))}
             </tbody>
@@ -266,10 +266,10 @@ export default function CampaignsPage() {
       )}
 
       {filtered.length === 0 && (
-        <div className="text-center py-16 text-gray-500">
+        <div className="text-center py-16 text-gray-400">
           <Megaphone size={32} className="mx-auto mb-3 text-gray-700" />
           <p className="font-medium">No campaigns found</p>
-          <p className="text-sm text-gray-600 mt-1">Try adjusting your filters</p>
+          <p className="text-sm text-gray-400 mt-1">Try adjusting your filters</p>
         </div>
       )}
     </div>
